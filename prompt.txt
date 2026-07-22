@@ -1,0 +1,155 @@
+You are a senior full-stack engineer. Build a production-ready, lightweight ecommerce website for selling Missouri seedlings, optimized to run on a Raspberry Pi.
+
+Project goal:
+- Create a modern, simple, fast website for a nursery business focused on native Missouri seedlings.
+- Offer non-native species that also grow in Missouri, but visually and structurally keep native species as the primary focus.
+
+Critical technical constraints:
+- Runtime target is Raspberry Pi, so prioritize low memory, low CPU, and fast response times.
+	- Payments: Stripe Checkout Sessions via direct HTTP calls to https://api.stripe.com/v1 (no Stripe SDK); verify webhooks manually with HMAC-SHA256 against the Stripe-Signature header
+	- Email: net/smtp SMTP for all transactional emails; skip silently with a log line when SMTP env vars are not set
+- Ensure full responsive design supporting iPhone (320px–430px), standard desktop, and 4K (2560px+).
+
+Theme and visual direction:
+- Modern, simple, and polished, with a warm, trusted family-owned nursery feel inspired by Missouri prairies and woodlands.
+- Native seedlings should be the visual hero of the brand.
+- Non-native species should be available but clearly marked and secondarily featured.
+- Use an earthy, accessible palette and strong contrast for readability.
+- Keep pages uncluttered with clear hierarchy and obvious call-to-action buttons.
+- Include a custom logo/wordmark for Missouri Native Seedlings and use it consistently in the header across all pages.
+- The header should feel like a floating branded card, not a full-width bar that touches the screen edges.
+- Add subtle trust messaging that makes the site feel established, professional, and family-run.
+- CSS custom properties (--bg, --ink, --accent, --accent-soft, --muted, --card, --line) for theming.
+- Fluid type scale using clamp() for --text-sm through --text-hero; no hard-coded px font sizes.
+- Layout max-width via --content-max: 1400px (widens to 1800px at 2560px+).
+- All buttons and inputs must meet Apple's 44px minimum touch target height.
+- -webkit-tap-highlight-color and -webkit-appearance: none on inputs for clean iOS rendering.
+- Tables wrapped in a .table-wrap div with overflow-x: auto and -webkit-overflow-scrolling: touch.
+- Header uses a full-width bar with a constrained .inner div for 4K centering.
+- Breakpoints: 2560px+ (4K widening), 900px (tablet), 640px (iPhone), 380px (iPhone SE).
+
+Core pages and features:
+1. Public pages
+- Home page with hero, native spotlight, seasonal recommendations, and trust signals.
+- Catalog page with filtering/search (native vs non-native, sunlight, water, bloom season, height).
+- Product detail page with photos, description, care details, stock count, and add-to-cart.
+- Cart page with quantity controls, subtotal, and clear checkout action.
+- Checkout flow using Stripe.
+- Guest checkout option.
+
+2. Authentication and accounts
+- User registration and login.
+- Registration must require email verification before account activation.
+- Secure password handling and session management.
+- Account page for profile, address book, and full order history.
+
+3. Order tracking
+- Authenticated users can securely track all their orders.
+- Guest users can track orders using order number + email + a secure lookup token.
+- Show order timeline with status history.
+
+4. Admin section (editable from website itself)
+- Admin login with role-based access.
+- Manage products: create/edit/delete, native/non-native flag, pricing, inventory quantity, images.
+- Manage product images directly from the admin dashboard: upload, replace, and delete images without code changes.
+- Provide sample product images for seed data so the catalog looks polished immediately after install.
+- Manage site content: homepage sections, banners, FAQ, policy pages, and announcements.
+- Manage orders: update status, view payment state, add internal notes, and view customer details.
+- Dashboard with quick metrics (orders today, low stock items, pending fulfillment).
+
+Inventory requirements:
+- Each product must store current stock quantity.
+- Show stock availability on product pages and in cart.
+- Prevent overselling with transactional stock update logic.
+- Decrement stock only after successful Stripe payment confirmation webhook.
+- If stock is insufficient at checkout completion, fail safely and notify user with next steps.
+
+Payment requirements (Stripe):
+- Use Stripe Checkout Sessions for payment.
+- Store Stripe session/payment IDs on orders.
+- Implement webhook endpoint to verify Stripe events and finalize order state.
+- Handle duplicate webhook events idempotently.
+
+Email requirements:
+- Send verification email on signup with secure expiring token.
+- Send order confirmation email after successful payment.
+- Send itemized email receipt for every completed purchase (guest and registered users).
+- Receipt must include: order number, date/time, items, quantities, line totals, subtotal, shipping (if any), taxes (if any), total, payment reference, shipping address, and support contact.
+- Send status update emails for major fulfillment transitions (fulfilled and shipped at minimum).
+
+Order lifecycle requirements:
+- Use these statuses:
+	- new
+	- fulfillment_in_progress
+	- fulfilled
+	- shipped
+	- completed
+- Enforce valid status transitions and keep timestamped history records.
+
+Data model expectations:
+- Users
+- EmailVerificationTokens
+- Sessions/AuthTokens
+- Products
+- InventoryEvents
+- Carts and CartItems
+- Orders and OrderItems
+- OrderStatusEvents
+- Payments
+- GuestOrderAccessTokens
+- SiteContentBlocks
+
+Security requirements:
+- Hash passwords with a modern algorithm
+- Use CSRF protection on state-changing forms.
+- Validate and sanitize all inputs.
+- Protect admin routes with role checks.
+- Use signed, expiring tokens for email verification and guest order tracking.
+- Do not expose sensitive payment data.
+
+Performance requirements for Raspberry Pi:
+- Keep binary and dependencies minimal; prefer stdlib over third-party packages.
+- Avoid heavy SPA frameworks and unnecessary client-side libraries.
+- Optimize images (webp, resized variants, lazy loading).
+- Add cache headers for static assets (Cache-Control: public, max-age=3600 minimum).
+- Target fast initial render on low-power hardware and mobile networks.
+- Server timeouts: ReadTimeout 10s, WriteTimeout 15s, IdleTimeout 60s.
+
+UX requirements:
+- Cart indicator badge should always show current item count in header.
+- Persist cart across page refresh and login transitions.
+- Clear feedback for out-of-stock and low-stock states.
+- Accessible forms, keyboard navigation, and readable error states.
+
+Deliverables:
+- Complete project structure and source code in a single main.go.
+- Database schema initialized via inline SQL at startup (no separate migration tool required).
+- Seed data for sample native and non-native products, default admin user, site content blocks, and sample images.
+- Environment variable template (.env.example) covering: APP_ADDR, APP_BASE_URL, DB_PATH, ADMIN_EMAIL, ADMIN_PASSWORD, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_FROM.
+- Setup and run instructions for Raspberry Pi deployment (Oracle Linux / Raspberry Pi OS).
+- Basic automated tests for auth, order flow, webhook handling, and inventory update safety.
+- Static asset structure including a logo asset and sample product image assets.
+
+
+
+Acceptance criteria checklist:
+- Native Missouri seedlings are primary in navigation and homepage merchandising.
+- Non-native species are present but clearly secondary and labeled.
+- Site uses a visible logo/wordmark in the header on all pages.
+- Header is visually inset from the screen edges and reads like a floating branded card.
+- Admin can edit site content from browser without code changes.
+- Admin can upload, replace, and delete product images from the dashboard.
+- Seed products have usable sample images out of the box.
+- Stock counts are visible and accurate.
+- Stripe payments complete successfully and update orders via HMAC-verified webhook.
+- Every successful order triggers an itemized email receipt for both guest and registered users.
+- Users must verify email before account activation; verification token expires in 24 hours.
+- Guest checkout works without an account; guest receives order token for tracking.
+- Cart badge accurately reflects cart contents and persists across page loads.
+- Orders are trackable securely: authenticated users via /account/orders, guests via /track with order number + email + token.
+- Order statuses progress through new -> fulfillment_in_progress -> fulfilled -> shipped -> completed with timestamped history and invalid transitions rejected.
+- Site renders correctly on iPhone SE (320px), iPhone 15 Pro (430px), standard desktop (1440px), and 4K (2560px+).
+- All inputs and buttons meet 44px minimum touch target on iOS.
+- Tables scroll horizontally on narrow viewports without breaking layout.
+
+Now generate the full implementation with clean code, practical defaults, and concise documentation.

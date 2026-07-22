@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#f0f5f0"/>
+  <ellipse cx="200" cy="260" rx="50" ry="7" fill="#d0e8d0" opacity="0.4"/>
+  <path d="M200 260 L200 100" stroke="#4a7c3f" stroke-width="3"/>
+  <path d="M195 240 L175 235" stroke="#4a7c3f" stroke-width="2"/>
+  <path d="M205 220 L225 215" stroke="#4a7c3f" stroke-width="2"/>
+  <ellipse cx="200" cy="90" rx="6" ry="10" fill="#c850c0"/>
+  <ellipse cx="194" cy="95" rx="5" ry="9" fill="#d06cc0" transform="rotate(-15 194 95)"/>
+  <ellipse cx="206" cy="95" rx="5" ry="9" fill="#d06cc0" transform="rotate(15 206 95)"/>
+  <ellipse cx="200" cy="115" rx="6" ry="10" fill="#c850c0"/>
+  <ellipse cx="194" cy="120" rx="5" ry="9" fill="#d06cc0" transform="rotate(-15 194 120)"/>
+  <ellipse cx="206" cy="120" rx="5" ry="9" fill="#d06cc0" transform="rotate(15 206 120)"/>
+  <ellipse cx="200" cy="140" rx="6" ry="10" fill="#c850c0"/>
+  <ellipse cx="194" cy="145" rx="5" ry="9" fill="#d06cc0" transform="rotate(-15 194 145)"/>
+  <ellipse cx="206" cy="145" rx="5" ry="9" fill="#d06cc0" transform="rotate(15 206 145)"/>
+  <text x="200" y="285" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#4a7c3f">Prairie Blazing Star</text>
+</svg>

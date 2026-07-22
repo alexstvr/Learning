@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" fill="none">
+  <g>
+    <!-- Leaf icon -->
+    <path d="M8 40 C8 20 20 8 40 8 C36 16 32 24 28 32 C24 36 16 40 8 40Z" fill="#4a7c3f" opacity="0.9"/>
+    <path d="M8 40 C16 32 24 24 40 8" stroke="#2c5a22" stroke-width="1.5" fill="none"/>
+    <path d="M14 36 C18 30 22 24 30 16" stroke="#2c5a22" stroke-width="0.8" fill="none" opacity="0.6"/>
+    <!-- Text -->
+    <text x="48" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#2c2416">Missouri Native</text>
+    <text x="48" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#4a7c3f">Seedlings</text>
+  </g>
+</svg>
